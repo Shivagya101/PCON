@@ -1,0 +1,186 @@
+/*
+    STEP 1: GIVING OUR PAGE A THEME! 🎨
+    Think of this like choosing the paint color and wallpaper for a room.
+    We'll start with the basics to make everything look nice.
+*/
+
+/* This line is like a magic spell that brings in a cool new font from the internet called 'Poppins'. */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap');
+
+/* This section styles the whole page (the <body>). */
+body {
+    /* This tells all the text to use our new 'Poppins' font. */
+    font-family: 'Poppins', sans-serif;
+
+    /* This changes the background of our page to a light, soft blue-gray. */
+    background-color: #f0f4f8;
+
+    /* This sets the color for all the text to a dark gray, which is easier to read than pure black. */
+    color: #333;
+
+    /* This makes sure all the text lines up in the center of the page. */
+    text-align: center;
+
+    /* This adds some empty space, like a cushion, around the edges of the page. */
+    padding: 20px;
+}
+
+/* This part styles only the biggest heading (the <h1>). */
+h1 {
+    /* We're making the heading's text super big! */
+    font-size: 3.5rem;
+
+    /* Let's change the heading's color to a bright and fun orange-red. */
+    color: #FF5733;
+}
+
+
+/*
+    STEP 2: DESIGNING OUR INFO BOX 📦
+    Let's make the box with the list look like a special card.
+*/
+
+/* The dot '.' means we're styling everything with the class="feature-box". */
+.feature-box {
+    /* We'll give this box a clean white background so it stands out. */
+    background-color: #ffffff;
+
+    /* This draws a thin, light gray line around the box. */
+    border: 1px solid #ddd;
+
+    /* This magical property rounds off the sharp corners of the box. */
+    border-radius: 12px;
+
+    /* We're adding a cushion INSIDE the box to give the list some breathing room. */
+    padding: 20px;
+
+    /* This adds space OUTSIDE the box and centers it on the page. */
+    margin: 30px auto;
+
+    /* This stops the box from getting too wide on big computer screens. */
+    max-width: 600px;
+
+    /* This adds a soft shadow under the box, making it look like it's floating! */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+/* This targets the list (ul) that is INSIDE our feature-box. */
+.feature-box ul {
+    /* This gets rid of the boring black dots (bullet points). */
+    list-style-type: none;
+
+    /* This removes any extra default spacing from the list. */
+    padding: 0;
+}
+
+
+/*
+    STEP 3: CREATING A SUPER COOL BUTTON ✨
+    Let's turn that plain button into something you really want to click!
+*/
+
+/* This styles every <button> on the page. */
+button {
+    /* Make the text on the button a little bigger. */
+    font-size: 1.2rem;
+
+    /* Make the button text bold and strong. */
+    font-weight: bold;
+
+    /* Change the button's text color to white. */
+    color: white;
+
+    /* Add space inside the button so the text isn't squished. */
+    padding: 15px 30px;
+
+    /* Get rid of the ugly default border that browsers add. */
+    border: none;
+
+    /* Round the corners of the button to make it look smooth. */
+    border-radius: 10px;
+
+    /* Instead of one color, let's make a beautiful rainbow gradient! */
+    background-image: linear-gradient(to right, #FF5EDF, #04F3F5);
+
+    /* This adds a hard shadow, making the button look like a 3D block. */
+    box-shadow: 5px 5px 0px 0px #000;
+
+    /* This is our secret for animation! It makes changes happen smoothly. */
+    transition: all 0.2s ease-in-out;
+}
+
+/* This part says what happens when your mouse pointer is ON TOP of the button. */
+button:hover {
+    /* Make the button grow bigger and lift up a little. */
+    transform: scale(1.05) translateY(-3px);
+
+    /* Make the shadow bigger to show that the button is lifting higher. */
+    box-shadow: 8px 8px 0px 0px #000;
+
+    /* This changes the mouse arrow into a pointing hand. */
+    cursor: pointer;
+}
+
+
+/*
+    STEP 4: LINING UP OUR BOXES! 🤯
+    Right now the boxes are stacked like blocks. Let's line them up in a row!
+*/
+
+/* This styles the container that holds our three little boxes. */
+.layout-container {
+    /* Push this section down from the button to give it some space. */
+    margin-top: 50px;
+
+    /* --- THIS IS THE MAGIC LINE! --- It tells the boxes to be flexible and line up. */
+    display: flex;
+
+    /* This spreads the boxes out evenly across the page. */
+    justify-content: space-around;
+
+    /* This creates a small gap between each of the boxes. */
+    gap: 20px;
+}
+
+/* This styles all the elements that have the class="box". */
+.box {
+    /* Let's make all the boxes a nice, bright blue. */
+    background-color: #1E88E5;
+
+    /* Make the text inside the boxes white so we can see it. */
+    color: white;
+
+    /* Add some cushion inside each box. */
+    padding: 40px 20px;
+
+    /* Round the corners of these boxes, too. */
+    border-radius: 8px;
+
+    /* This tells each box to grow and share the space equally. */
+    flex-grow: 1;
+}
+
+
+/*
+    STEP 5: IDs ARE FOR THE SPECIAL ONES! 🎯
+    An ID is like a name for ONE special element. It's so special that its style
+    will always win over a class style.
+*/
+
+/* The hash '#' means we're styling a unique ID. This only affects Box 2. */
+#special-box {
+    /* Let's make this ONE box a cool purple color. This wins against the blue! */
+    background-color: #9b59b6;
+
+    /* Just making sure the text is white. */
+    color: #fff;
+
+    /* Let's make this special box a little bigger than the others! */
+    transform: scale(1.1);
+}
+
+/* We're styling the main title, which has a special ID. */
+#main-title {
+    /* This adds a cool, soft shadow behind the letters, making them pop! */
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}

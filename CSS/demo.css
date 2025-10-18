@@ -1,0 +1,16 @@
+body {
+    /* This tells all the text to use our new 'Poppins' font. */
+    font-family: 'Poppins', sans-serif;
+
+    /* This changes the background of our page to a light, soft blue-gray. */
+    background-color: #f0f4f8;
+
+    /* This sets the color for all the text to a dark gray, which is easier to read than pure black. */
+    color: #333;
+
+    /* This makes sure all the text lines up in the center of the page. */
+    text-align: center;
+
+    /* This adds some empty space, like a cushion, around the edges of the page. */
+    padding: 20px;
+}

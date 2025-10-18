@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Simple Weather App</title>
+
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #74ebd5, #acb6e5);
+        color: #333;
+        text-align: center;
+        padding: 40px;
+      }
+
+      h1 {
+        margin-bottom: 20px;
+        color: #222;
+      }
+
+      .weather-box {
+        background: #fff;
+        border-radius: 10px;
+        padding: 20px;
+        max-width: 320px;
+        margin: 0 auto;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      }
+
+      input {
+        padding: 8px;
+        width: 200px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        outline: none;
+      }
+
+      button {
+        padding: 8px 15px;
+        border: none;
+        border-radius: 5px;
+        background-color: #4a90e2;
+        color: white;
+        cursor: pointer;
+        margin-left: 5px;
+      }
+
+      button:hover {
+        background-color: #357abd;
+      }
+
+      .result {
+        margin-top: 20px;
+      }
+
+      .result p {
+        margin: 5px 0;
+        font-size: 1.1em;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>🌤️ Simple Weather App</h1>
+
+    <div class="weather-box">
+      <input
+        type="text"
+        id="city"
+        placeholder="Enter city name (e.g. London)"
+      />
+      <button onclick="getWeather()">Get Weather</button>
+
+      <div class="result" id="result"></div>
+    </div>
+
+    <script>
+      function getWeather() {
+        const city = document.getElementById("city").value.trim();
+        const resultDiv = document.getElementById("result");
+        resultDiv.innerHTML = "Loading...";
+
+        // Basic city-to-coordinates map (for demo)
+        const cities = {
+          london: { lat: 51.5072, lon: -0.1276 },
+          paris: { lat: 48.8566, lon: 2.3522 },
+          newyork: { lat: 40.7128, lon: -74.006 },
+          tokyo: { lat: 35.6762, lon: 139.6503 },
+          delhi: { lat: 28.6139, lon: 77.209 },
+        };
+
+        const cityKey = city.toLowerCase();
+        if (!cities[cityKey]) {
+          resultDiv.innerHTML =
+            "Look above your head you fucking motherfucker go and die in a hole";
+          return;
+        }
+
+        const { lat, lon } = cities[cityKey];
+        const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current_weather=true`;
+
+        fetch(url)
+          .then((res) => {
+            if (!res.ok) throw new Error("Network response error");
+            return res.json();
+          })
+          .then((data) => {
+            const cw = data.current_weather;
+            resultDiv.innerHTML = `
+            <p><strong>City:</strong> ${
+              city.charAt(0).toUpperCase() + city.slice(1)
+            }</p>
+            <p><strong>Temperature:</strong> ${cw.temperature} °C</p>
+            <p><strong>Wind Speed:</strong> ${cw.windspeed} m/s</p>
+            <p><strong>Weather Code:</strong> ${cw.weathercode}</p>
+          `;
+          })
+          .catch((err) => {
+            resultDiv.innerHTML = "Error fetching data.";
+            console.error(err);
+          });
+      }
+    </script>
+  </body>
+</html>
